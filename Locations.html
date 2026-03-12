@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mourant | Locations</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ── LOCATION CARD IMAGE REDESIGN ── */
+  .location-card { border:none; overflow:hidden; transition:box-shadow 0.35s, transform 0.35s; }
+  .location-card:hover { box-shadow:0 14px 48px rgba(10,22,40,0.18); transform:translateY(-4px); }
+
+  /* Image area replaces the old navy block */
+  .lc-img-wrap {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+  }
+  .lc-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(15%) contrast(1.05);
+    transition: transform 0.55s ease, filter 0.4s ease;
+  }
+  .location-card:hover .lc-img-wrap img {
+    transform: scale(1.07);
+    filter: grayscale(0%) contrast(1.08);
+  }
+
+  /* Transparent gradient overlay with name */
+  .lc-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(10,22,40,0.88) 0%,
+      rgba(10,22,40,0.35) 55%,
+      rgba(10,22,40,0.08) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem 1.8rem;
+    transition: background 0.3s;
+  }
+  .location-card:hover .lc-img-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(0,109,119,0.85) 0%,
+      rgba(10,22,40,0.3) 55%,
+      rgba(10,22,40,0.0) 100%
+    );
+  }
+  .lc-overlay-region {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.3rem;
+  }
+  .lc-overlay-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.15;
+  }
+  .lc-overlay-arrow {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 34px; height: 34px;
+    background: rgba(0,161,154,0.2);
+    border: 1px solid rgba(0,161,154,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    color: var(--teal-light);
+    opacity: 0;
+    transition: opacity 0.3s, background 0.3s;
+  }
+  .location-card:hover .lc-overlay-arrow { opacity: 1; background: rgba(0,161,154,0.4); }
+
+  /* Body stays same */
+  .location-card-body { padding: 1.8rem 1.8rem; background: var(--white); border:1px solid rgba(0,109,119,0.1); border-top:none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">mourant<span></span></a>
+  <ul class="nav-links">
+    <li><a href="legal services.html">Legal Services</a></li>
+    <li><a href="Entity management.html">Entity Management</a></li>
+    <li><a href="governance.html">Governance</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="our people.html">Our People</a></li>
+    <li><a href="locations.html" style="color:var(--teal-light)">Locations</a></li>
+    <li><a href="insights.html">Insights</a></li>
+  </ul>
+  <div class="nav-right"><span class="nav-search">Search ↗</span><a href="contact.html" class="nav-cta">Contact Us</a></div>
+</nav>
+<div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span class="current">Locations</span></div>
+
+<section class="page-hero-simple">
+  <div>
+    <p class="hero-label">Where We Are</p>
+    <h1 style="font-family:'Playfair Display',serif;font-size:clamp(2.8rem,4.5vw,4.2rem);font-weight:400;line-height:1.1;color:var(--white);opacity:0;animation:fadeUp 0.9s 0.4s forwards;">Global Reach.<br><em style="font-style:italic;color:var(--teal-light)">Local Expertise.</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-text">With nine offices across the world's leading financial centres, we are strategically positioned to serve clients in every major time zone. Our global presence enables seamless, coordinated advice across jurisdictions.</p>
+  </div>
+  <div style="opacity:0;animation:fadeIn 1.2s 0.6s forwards;">
+    <div class="hero-stat-row" style="margin-top:0;">
+      <div class="hero-stat"><div class="hs-num">9</div><div class="hs-label">Offices Worldwide</div></div>
+      <div class="hero-stat"><div class="hs-num">5</div><div class="hs-label">Jurisdictions</div></div>
+      <div class="hero-stat"><div class="hs-num">24/7</div><div class="hs-label">Global Coverage</div></div>
+    </div>
+    <div class="juris-grid" style="margin-top:1px;">
+      <div class="juris-item"><div class="juris-name">Caribbean</div><div class="juris-sub">Cayman Islands · BVI</div></div>
+      <div class="juris-item"><div class="juris-name">Channel Islands</div><div class="juris-sub">Jersey · Guernsey</div></div>
+      <div class="juris-item"><div class="juris-name">Europe</div><div class="juris-sub">London · Luxembourg</div></div>
+      <div class="juris-item"><div class="juris-name">Asia-Pacific</div><div class="juris-sub">Hong Kong · Singapore</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="intro-band">
+  <p>"Our global network of offices means we can mobilise rapidly across time zones — ensuring that clients never face delays on urgent, cross-border matters."</p>
+</div>
+
+<!-- MAP PLACEHOLDER -->
+<div style="background:var(--navy);padding:3rem 3.5rem 0;">
+  <div class="section-label" style="margin-bottom:1.5rem;"><span style="color:var(--teal-light);">Global Offices</span></div>
+</div>
+<div class="map-placeholder" style="margin:0;height:380px;border-bottom:2px solid rgba(0,161,154,0.2);">
+  <div class="map-dot" style="left:22%;top:58%;"></div>
+  <div class="map-dot" style="left:24%;top:55%;"></div>
+  <div class="map-dot" style="left:47%;top:30%;"></div>
+  <div class="map-dot" style="left:48%;top:31%;"></div>
+  <div class="map-dot" style="left:51%;top:32%;"></div>
+  <div class="map-dot" style="left:78%;top:42%;"></div>
+  <div class="map-dot" style="left:74%;top:53%;"></div>
+  <div class="map-placeholder-inner">
+    <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:300;color:rgba(255,255,255,0.15);">9 Offices Worldwide</div>
+    <p>Cayman Islands · BVI · Jersey · Guernsey · London · Luxembourg · Hong Kong · Singapore</p>
+  </div>
+</div>
+
+<!-- LOCATIONS GRID -->
+<div class="locations-grid" style="background:var(--cream);">
+
+  <!-- Cayman Islands -->
+  <div class="location-card reveal">
+    <div class="lc-img-wrap">
+      <img src="https://images.unsplash.com/photo-1548574505-5e239809ee19?w=700&h=440&fit=crop&q=80" alt="Cayman Islands">
+      <div class="lc-img-overlay">
+        <div class="lc-overlay-region">Caribbean</div>
+        <div class="lc-overlay-name">Cayman Islands</div>
+      </div>
+      <div class="lc-overlay-arrow">↗</div>
+    </div>
+    <div class="location-card-body">
+      <div class="lc-address">94 Solaris Avenue, Camana Bay<br>Grand Cayman KY1-1108<br>Cayman Islands</div>
+      <a href="tel:+13459494900" class="lc-tel">+1 345 949 4900</a>
+      <a href="mailto:cayman@mourant.com" class="lc-email">cayman@mourant.com</a>
+      <div class="lc-services">
+        <span class="lc-service-tag">Litigation</span><span class="lc-service-tag">Funds</span>
+        <span class="lc-service-tag">Banking</span><span class="lc-service-tag">Corporate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BVI -->
+  <div class="location-card reveal reveal-delay-1">
+    <div class="lc-img-wrap">
+      <img src="https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?w=700&h=440&fit=crop&q=80" alt="British Virgin Islands">
+      <div class="lc-img-overlay">
+        <div class="lc-overlay-region">Caribbean</div>
+        <div class="lc-overlay-name">British Virgin Islands</div>
+      </div>
+      <div class="lc-overlay-arrow">↗</div>
+    </div>
+    <div class="location-card-body">
+      <div class="lc-address">Rodus Building, PO Box 3093<br>Road Town, Tortola VG1110<br>British Virgin Islands</div>
+      <a href="tel:+12844947700" class="lc-tel">+1 284 494 7700</a>
+      <a href="mailto:bvi@mourant.com" class="lc-email">bvi@mourant.com</a>
+      <div class="lc-services">
+        <span class="lc-service-tag">Litigation</span><span class="lc-service-tag">Corporate</span><span class="lc-service-tag">Funds</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jersey -->
+  <div class="location-card reveal reveal-delay-2">
+    <div class="lc-img-wrap">
+      <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?w=700&h=440&fit=crop&q=80" alt="Jersey, Channel Islands">
+      <div class="lc-img-overlay">
+        <div class="lc-overlay-region">Channel Islands</div>
+        <div class="lc-overlay-name">Jersey</div>
+      </div>
+      <div class="lc-overlay-arrow">↗</div>
+    </div>
+    <div class="location-card-body">
+      <div class="lc-address">22 Grenville Street<br>St Helier, Jersey JE4 8PX<br>Channel Islands</div>
+      <a href="tel:+441534609000" class="lc-tel">+44 1534 609 000</a>
+      <a href="mailto:jersey@mourant.com" class="lc-email">jersey@mourant.com</a>
+      <div class="lc-services">
+        <span class="lc-service-tag">Litigation</span><span class="lc-service-tag">Private Client</span>
+        <span class="lc-service-tag">Banking</span><span class="lc-service-tag">Funds</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Guernsey -->
+  <div class="location-card reveal">
+    <div class="lc-img-wrap">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=700&h=440&fit=crop&q=80" alt="Guernsey, Channel Islands">
+      <div class="lc-img-overlay">
+        <div class="lc-overlay-region">Channel Islands</div>
+        <div class="lc-overlay-name">Guernsey</div>
+      </div>
+      <div class="lc-overlay-arrow">↗</div>
+    </div>
+    <div class="location-card-body">
+      <div class="lc-address">Royal Chambers, St Julian's Avenue<br>St Peter Port, Guernsey GY1 2HH<br>Channel Islands</div>
+      <a href="tel:+441481723466" class="lc-tel">+44 1481 723 466</a>
+      <a href="mailto:guernsey@mourant.com" class="lc-email">guernsey@mourant.com</a>
+      <div class="lc-services">
+        <span class="lc-service-tag">Litigation</span><span class="lc-service-tag">Funds</span><span class="lc-service-tag">Corporate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- London -->
+  <div class="location-card reveal reveal-delay-1">
+    <div class="lc-img-wrap">
+      <img src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?w=700&h=440&fit=crop&q=80" alt="London">
+      <div class="lc-img-overlay">
+        <div class="lc-overlay-region">United Kingdom</div>
+        <div class="lc-overlay-name">London</div>
+      </div>
+      <div class="lc-overlay-arrow">↗</div>
+    </div>
+    <div class="location-card-body">
+      <div class="lc-address">110 Cannon Street<br>London EC4N 6EU<br>United Kingdom</div>
+      <a href="tel:+442077967600" class="lc-tel">+44 20 7796 7600</a>
+      <a href="mailto:london@mourant.com" class="lc-email">london@mourant.com</a>
+      <div class="lc-services">
+        <span class="lc-service-tag">All Services</span><span class="lc-service-tag">Litigation Hub</span><span class="lc-service-tag">Offshore Law</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxembourg -->
+  <div class="location-card reveal reveal-delay-2">
+    <div class="lc-img-wrap">
+      <img src="https://images.unsplash.com/photo-1587974928442-77dc3e0dba72?w=700&h=440&fit=crop&q=80" alt="Luxembourg">
+      <div class="lc-img-overlay">
+        <div class="lc-overlay-region">Europe</div>
+        <div class="lc-overlay-name">Luxembourg</div>
+      </div>
+      <div class="lc-overlay-arrow">↗</div>
+    </div>
+    <div class="location-card-body">
+      <div class="lc-address">46A, Avenue J.F. Kennedy<br>L-1855 Luxembourg<br>Grand Duchy of Luxembourg</div>
+      <a href="tel:+35222029800" class="lc-tel">+352 2202 9800</a>
+      <a href="mailto:luxembourg@mourant.com" class="lc-email">luxembourg@mourant.com</a>
+      <div class="lc-services">
+        <span class="lc-service-tag">Funds</span><span class="lc-service-tag">Banking</span><span class="lc-service-tag">Corporate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hong Kong -->
+  <div class="location-card reveal">
+    <div class="lc-img-wrap">
+      <img src="https://images.unsplash.com/photo-1506374322094-6021fc3926f1?w=700&h=440&fit=crop&q=80" alt="Hong Kong">
+      <div class="lc-img-overlay">
+        <div class="lc-overlay-region">Asia-Pacific</div>
+        <div class="lc-overlay-name">Hong Kong</div>
+      </div>
+      <div class="lc-overlay-arrow">↗</div>
+    </div>
+    <div class="location-card-body">
+      <div class="lc-address">12/F, Gloucester Tower<br>The Landmark, 15 Queen's Road Central<br>Hong Kong</div>
+      <a href="tel:+85228525200" class="lc-tel">+852 2852 5200</a>
+      <a href="mailto:hongkong@mourant.com" class="lc-email">hongkong@mourant.com</a>
+      <div class="lc-services">
+        <span class="lc-service-tag">Funds</span><span class="lc-service-tag">Banking</span><span class="lc-service-tag">Corporate</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Singapore -->
+  <div class="location-card reveal reveal-delay-1">
+    <div class="lc-img-wrap">
+      <img src="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=700&h=440&fit=crop&q=80" alt="Singapore">
+      <div class="lc-img-overlay">
+        <div class="lc-overlay-region">Asia-Pacific</div>
+        <div class="lc-overlay-name">Singapore</div>
+      </div>
+      <div class="lc-overlay-arrow">↗</div>
+    </div>
+    <div class="location-card-body">
+      <div class="lc-address">1 Raffles Quay, North Tower<br>#24-01, Singapore 048583<br>Republic of Singapore</div>
+      <a href="tel:+6568220150" class="lc-tel">+65 6822 0150</a>
+      <a href="mailto:singapore@mourant.com" class="lc-email">singapore@mourant.com</a>
+      <div class="lc-services">
+        <span class="lc-service-tag">Funds</span><span class="lc-service-tag">Banking</span><span class="lc-service-tag">Corporate</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="cta-band reveal">
+  <div class="cta-band-text">
+    <h3>Can't find the right office?</h3>
+    <p>Our global teams work seamlessly together — contact any office and we'll direct you to the right specialist.</p>
+  </div>
+  <a href="contact.html" class="btn-teal">General Enquiry</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-logo">mourant<span></span></div><p class="footer-tagline">A law firm-led professional services business with over 60 years' experience in the financial services sector.</p></div>
+    <div><div class="footer-col-title">Legal Services</div><ul class="footer-links"><li><a href="legal-services.html">Banking & Finance</a></li><li><a href="legal-services.html">Corporate / M&A</a></li><li><a href="index.html">Litigation & Disputes</a></li><li><a href="legal-services.html">Investment Funds</a></li></ul></div>
+    <div><div class="footer-col-title">Other Services</div><ul class="footer-links"><li><a href="entity-management.html">Entity Management</a></li><li><a href="governance.html">Governance</a></li><li><a href="consulting.html">Consulting</a></li></ul></div>
+    <div><div class="footer-col-title">Locations</div><ul class="footer-links"><li><a href="locations.html">Cayman Islands</a></li><li><a href="locations.html">BVI</a></li><li><a href="locations.html">Jersey</a></li><li><a href="locations.html">London</a></li><li><a href="locations.html">Hong Kong</a></li></ul></div>
+    <div><div class="footer-col-title">About</div><ul class="footer-links"><li><a href="our-people.html">Our People</a></li><li><a href="insights.html">Insights</a></li><li><a href="#">Careers</a></li><li><a href="#">Pro Bono</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 Mourant. All Rights Reserved.</span><div class="footer-badges"><span class="footer-badge">Legal 500</span><span class="footer-badge">Chambers & Partners</span><span class="footer-badge">IFLR1000</span></div></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

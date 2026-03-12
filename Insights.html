@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mourant | Insights</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Real image for article cards */
+  .insight-img-wrap img {
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:grayscale(10%) contrast(1.03);
+    transition:transform 0.55s ease, filter 0.4s ease;
+  }
+  .insight-card:hover .insight-img-wrap img { transform:scale(1.06); filter:grayscale(0%) contrast(1.06); }
+
+  /* Featured hero image */
+  .if-visual img {
+    width:100%; height:100%; object-fit:cover; display:block;
+    filter:grayscale(15%) contrast(1.04);
+    transition:transform 0.6s ease;
+  }
+  .insights-featured:hover .if-visual img { transform:scale(1.03); }
+  .if-visual { overflow:hidden; }
+
+  /* Remove old placeholder styles for insight */
+  .insight-img-placeholder { display:none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="nav-logo">mourant<span></span></a>
+  <ul class="nav-links">
+    <li><a href="legal services.html">Legal Services</a></li>
+    <li><a href="Entity management.html">Entity Management</a></li>
+    <li><a href="governance.html">Governance</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="our people.html">Our People</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="insights.html" style="color:var(--teal-light)">Insights</a></li>
+  </ul>
+  <div class="nav-right"><span class="nav-search">Search ↗</span><a href="contact.html" class="nav-cta">Contact Us</a></div>
+</nav>
+<div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span class="current">Insights</span></div>
+
+<!-- FEATURED ARTICLE -->
+<div class="insights-featured">
+  <div>
+    <span class="if-badge">Featured Insight</span>
+    <div class="if-title">The Future of Offshore Finance: Navigating Regulatory Change in 2025 and Beyond</div>
+    <div class="if-meta">14 March 2025 · By James Morrison &amp; Sarah Liang · 12 min read</div>
+    <p class="if-excerpt">As global regulatory frameworks continue to evolve, offshore financial centres are responding with enhanced transparency measures, updated AML/CFT regimes and revised OECD compliance standards. Our senior partners analyse the key developments across the Cayman Islands, BVI, Jersey and Guernsey and what they mean for fund managers, banks and institutional investors.</p>
+    <div class="tag-strip">
+      <span class="tag">Regulation</span>
+      <span class="tag">Cayman Islands</span>
+      <span class="tag">Investment Funds</span>
+      <span class="tag">AML</span>
+    </div>
+    <div style="margin-top:2rem;"><a href="#" class="btn-teal">Read Article</a></div>
+  </div>
+  <div class="if-visual" style="aspect-ratio:4/3;position:relative;">
+    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=600&fit=crop&q=80" alt="Offshore Finance Regulatory Changes">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,22,40,0.3) 0%,transparent 60%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--teal-light));"></div>
+  </div>
+</div>
+
+<!-- TOPIC FILTERS -->
+<div class="topics-bar">
+  <span class="filter-label" style="font-size:0.6rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--mid);margin-right:0.5rem;">Topics:</span>
+  <button class="topic-tag active">All</button>
+  <button class="topic-tag">Banking & Finance</button>
+  <button class="topic-tag">Litigation</button>
+  <button class="topic-tag">Investment Funds</button>
+  <button class="topic-tag">Regulatory</button>
+  <button class="topic-tag">Corporate</button>
+  <button class="topic-tag">Private Client</button>
+  <button class="topic-tag">Technology</button>
+  <button class="topic-tag">ESG</button>
+</div>
+
+<!-- ARTICLES GRID -->
+<div class="insights-grid">
+
+  <div class="insight-card reveal">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=338&fit=crop&q=80" alt="Banking & Finance">
+      <span class="insight-category">Banking & Finance</span>
+    </div>
+    <div class="insight-date">28 February 2025</div>
+    <div class="insight-title">Cayman Islands Grand Court Clarifies Fund Manager Liability in Complex Offshore Structures</div>
+    <p class="insight-excerpt">A landmark ruling has significant implications for offshore fund governance and the duties owed by fund managers to investors across multi-layered structures.</p>
+    <div class="insight-meta">
+      <span class="insight-author">Richard Parker</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+  <div class="insight-card reveal reveal-delay-1">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=338&fit=crop&q=80" alt="Litigation">
+      <span class="insight-category">Litigation</span>
+    </div>
+    <div class="insight-date">19 February 2025</div>
+    <div class="insight-title">Asset Freezing Orders in BVI: Developments in Cross-Border Enforcement</div>
+    <p class="insight-excerpt">Recent case law from the BVI Commercial Court has clarified the approach to worldwide freezing orders and the cooperation between BVI and English courts in enforcement proceedings.</p>
+    <div class="insight-meta">
+      <span class="insight-author">Fatima Khan</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+  <div class="insight-card reveal reveal-delay-2">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&h=338&fit=crop&q=80" alt="Digital Assets Regulatory">
+      <span class="insight-category">Regulatory</span>
+    </div>
+    <div class="insight-date">10 February 2025</div>
+    <div class="insight-title">Jersey VASP Framework: What Crypto Asset Businesses Need to Know</div>
+    <p class="insight-excerpt">Jersey's Virtual Asset Service Provider regime came into full effect in January 2025. We outline the key compliance obligations for crypto businesses operating in or through the island.</p>
+    <div class="insight-meta">
+      <span class="insight-author">David Saunders</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+  <div class="insight-card reveal">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1553484771-371a605b060b?w=600&h=338&fit=crop&q=80" alt="Investment Funds">
+      <span class="insight-category">Investment Funds</span>
+    </div>
+    <div class="insight-date">3 February 2025</div>
+    <div class="insight-title">Luxembourg RAIF Structures: A Practical Guide for Fund Managers in 2025</div>
+    <p class="insight-excerpt">The Reserved Alternative Investment Fund continues to gain traction as the vehicle of choice for sophisticated strategies. Our Luxembourg team outlines the key structuring considerations and recent regulatory updates.</p>
+    <div class="insight-meta">
+      <span class="insight-author">Claire Beaumont</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+  <div class="insight-card reveal reveal-delay-1">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&h=338&fit=crop&q=80" alt="Corporate M&A">
+      <span class="insight-category">Corporate</span>
+    </div>
+    <div class="insight-date">27 January 2025</div>
+    <div class="insight-title">Offshore M&A in 2025: Key Trends Shaping Deal Structures Across Cayman, BVI and Guernsey</div>
+    <p class="insight-excerpt">Deal volumes are recovering across offshore jurisdictions. We review the key structural trends — including increased use of warranty and indemnity insurance, earn-out mechanisms and complex cross-border carve-outs.</p>
+    <div class="insight-meta">
+      <span class="insight-author">Thomas Walker</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+  <div class="insight-card reveal reveal-delay-2">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&h=338&fit=crop&q=80" alt="ESG Sustainable Finance">
+      <span class="insight-category">ESG</span>
+    </div>
+    <div class="insight-date">15 January 2025</div>
+    <div class="insight-title">ESG Obligations for Offshore Funds: Navigating Evolving Disclosure Frameworks</div>
+    <p class="insight-excerpt">With SFDR, TCFD and the new Cayman ESG reporting guidelines all in play, fund managers face a complex patchwork of disclosure requirements. We map the landscape and identify the key pressure points.</p>
+    <div class="insight-meta">
+      <span class="insight-author">Yuki Nakamura</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+  <div class="insight-card reveal">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&h=338&fit=crop&q=80" alt="Private Client Trusts">
+      <span class="insight-category">Private Client</span>
+    </div>
+    <div class="insight-date">8 January 2025</div>
+    <div class="insight-title">Guernsey Trust Law Update: Court of Appeal Ruling on Trustees' Obligations and Beneficiary Rights</div>
+    <p class="insight-excerpt">A significant Court of Appeal decision has refined the scope of trustee discretion and the extent to which beneficiaries can compel information disclosure in complex family trust structures.</p>
+    <div class="insight-meta">
+      <span class="insight-author">Naomi Thornton</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+  <div class="insight-card reveal reveal-delay-1">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=338&fit=crop&q=80" alt="Digital Assets Technology">
+      <span class="insight-category">Technology</span>
+    </div>
+    <div class="insight-date">19 December 2024</div>
+    <div class="insight-title">Digital Assets in the Cayman Islands: The Road Ahead Following VASP Registration Requirements</div>
+    <p class="insight-excerpt">The Cayman Islands Monetary Authority's expanded VASP registration framework creates new obligations for digital asset businesses. We review compliance timelines and the implications for existing structures.</p>
+    <div class="insight-meta">
+      <span class="insight-author">Oliver Adams</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+  <div class="insight-card reveal reveal-delay-2">
+    <div class="insight-img-wrap">
+      <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=338&fit=crop&q=80" alt="Fund Finance Banking">
+      <span class="insight-category">Banking & Finance</span>
+    </div>
+    <div class="insight-date">5 December 2024</div>
+    <div class="insight-title">Fund Finance in 2025: Subscription Lines, NAV Facilities and the Evolving Lender Landscape</div>
+    <p class="insight-excerpt">Fund finance volumes reached record highs in 2024. We assess the key structural innovations in NAV financing, the growth of hybrid facilities and emerging lender appetite across offshore jurisdictions.</p>
+    <div class="insight-meta">
+      <span class="insight-author">Sarah Liang</span>
+      <a href="#" class="insight-read">Read More →</a>
+    </div>
+  </div>
+
+</div>
+
+<div style="text-align:center;padding:0 3.5rem 4rem;background:var(--white);">
+  <button class="btn-teal" style="border:none;cursor:pointer;font-family:inherit;">Load More Insights</button>
+</div>
+
+<div class="cta-band reveal">
+  <div class="cta-band-text">
+    <h3>Subscribe to Mourant Insights</h3>
+    <p>Receive our latest legal updates, thought leadership and jurisdiction guides direct to your inbox.</p>
+  </div>
+  <a href="contact.html" class="btn-teal">Subscribe Now</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div><div class="footer-logo">mourant<span></span></div><p class="footer-tagline">A law firm-led professional services business with over 60 years' experience in the financial services sector.</p></div>
+    <div><div class="footer-col-title">Legal Services</div><ul class="footer-links"><li><a href="legal-services.html">Banking & Finance</a></li><li><a href="legal-services.html">Corporate / M&A</a></li><li><a href="index.html">Litigation & Disputes</a></li><li><a href="legal-services.html">Investment Funds</a></li></ul></div>
+    <div><div class="footer-col-title">Other Services</div><ul class="footer-links"><li><a href="entity-management.html">Entity Management</a></li><li><a href="governance.html">Governance</a></li><li><a href="consulting.html">Consulting</a></li></ul></div>
+    <div><div class="footer-col-title">Locations</div><ul class="footer-links"><li><a href="locations.html">Cayman Islands</a></li><li><a href="locations.html">BVI</a></li><li><a href="locations.html">Jersey</a></li><li><a href="locations.html">London</a></li><li><a href="locations.html">Hong Kong</a></li></ul></div>
+    <div><div class="footer-col-title">About</div><ul class="footer-links"><li><a href="our-people.html">Our People</a></li><li><a href="insights.html">Insights</a></li><li><a href="#">Careers</a></li><li><a href="#">Pro Bono</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span class="footer-copy">© 2025 Mourant. All Rights Reserved.</span><div class="footer-badges"><span class="footer-badge">Legal 500</span><span class="footer-badge">Chambers & Partners</span><span class="footer-badge">IFLR1000</span></div></div>
+</footer>
+<script src="script.js"></script>
+<script>
+  document.querySelectorAll('.topic-tag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.topic-tag').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
